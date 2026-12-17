@@ -1,0 +1,155 @@
+
+---
+interface Proyecto {
+  titulo: string;
+  categoria: string;
+  descripcion: string;
+  imagen: string;
+}
+
+const proyectos: Proyecto[] = [
+  {
+    titulo: "Identidad visual",
+    categoria: "Diseño gráfico",
+    descripcion: "Creación de marcas e identidades visuales con personalidad.",
+    imagen: "/instagram/1.jpg"
+  },
+  {
+    titulo: "Contenido digital",
+    categoria: "Redes sociales",
+    descripcion: "Diseño de contenido creativo para plataformas digitales.",
+    imagen: "/instagram/2.jpg"
+  },
+  {
+    titulo: "Campañas creativas",
+    categoria: "Publicidad",
+    descripcion: "Ideas visuales para comunicar y conectar con las personas.",
+    imagen: "/instagram/3.jpg"
+  }
+];
+---
+
+<section class="portafolio">
+  <div class="contenedor">
+    <p class="etiqueta">NUESTRO TRABAJO</p>
+    <h2>Proyectos que <span>inspiran.</span></h2>
+    <p class="introduccion">
+      Cada proyecto es una oportunidad para transformar ideas en experiencias visuales.
+    </p>
+
+    <div class="proyectos">
+      {proyectos.map((proyecto, index) => (
+        <article class="proyecto">
+          <div class="imagen">
+            <img src={proyecto.imagen} alt={proyecto.titulo} loading="lazy" />
+            <span>0{index + 1}</span>
+          </div>
+          <div class="informacion">
+            <p>{proyecto.categoria}</p>
+            <h3>{proyecto.titulo}</h3>
+            <p>{proyecto.descripcion}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portafolio {
+    padding: 90px 24px;
+    background: #f8f8f8;
+    color: #171717;
+  }
+
+  .contenedor {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .etiqueta {
+    color: #e6392e;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 12px;
+  }
+
+  h2 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 900;
+    margin: 12px 0;
+  }
+
+  h2 span {
+    color: #e6392e;
+  }
+
+  .introduccion {
+    color: #666;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .proyectos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .proyecto {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000010;
+  }
+
+  .imagen {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #e5e5e5;
+  }
+
+  .imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .imagen span {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e6392e;
+    color: white;
+    padding: 8px 12px;
+    font-weight: bold;
+  }
+
+  .informacion {
+    padding: 22px;
+  }
+
+  .informacion p:first-child {
+    color: #e6392e;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .informacion h3 {
+    font-size: 21px;
+    margin: 10px 0;
+  }
+
+  .informacion p:last-child {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 700px) {
+    .proyectos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

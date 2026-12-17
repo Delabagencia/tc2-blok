@@ -1,0 +1,43 @@
+
+---
+const preguntas = [
+  {
+    pregunta: "¿Qué servicios ofrece BLOK?",
+    respuesta: "Ofrecemos identidad visual, diseño gráfico, señalética, carteles y soluciones creativas para marcas."
+  },
+  {
+    pregunta: "¿Cómo puedo contratar sus servicios?",
+    respuesta: "Puedes escribirnos a hola@blok.ec para contarnos tu proyecto y recibir información."
+  },
+  {
+    pregunta: "¿Trabajan con emprendimientos?",
+    respuesta: "¡Sí! Trabajamos con emprendimientos, marcas nuevas y empresas que buscan fortalecer su identidad."
+  },
+  {
+    pregunta: "¿Dónde está ubicado BLOK?",
+    respuesta: "Nuestro estudio está ubicado en Quito, Ecuador."
+  }
+];
+---
+
+<section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+  <p class="mb-3 text-sm font-bold tracking-widest">¿TIENES DUDAS?</p>
+  <h2 class="mb-4 text-3xl font-bold tracking-tight md:text-5xl">
+    Preguntas frecuentes
+  </h2>
+  <p class="mb-10 text-base">
+    Resolvemos tus dudas para comenzar tu próximo proyecto.
+  </p>
+
+  <div class="space-y-4">
+    {preguntas.map((item) => (
+      <details class="border-b-2 border-borde py-5">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 text-lg font-bold">
+          {item.pregunta}
+          <span class="text-2xl">+</span>
+        </summary>
+        <p class="mt-4 leading-relaxed">{item.respuesta}</p>
+      </details>
+    ))}
+  </div>
+</section>
